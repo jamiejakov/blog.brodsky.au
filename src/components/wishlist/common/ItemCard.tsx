@@ -31,8 +31,8 @@ export const ItemCard: React.FC<ItemCardProps> = (props) => {
       {item.reservation != null && (
         <ReservedRibbon reservedBy={hideReservedBy ? undefined : item.reservation.reservedBy} />
       )}
-      <div className="flex flex-wrap gap-4 place-content-between">
-        <div className="flex flex-col sm:flex-row gap-4">
+      <div className="flex items-start gap-4 justify-between">
+        <div className="flex min-w-0 flex-1 flex-col sm:flex-row gap-4">
           <div className="size-20 shrink-0 overflow-hidden rounded-lg bg-muted">
             {item.imageUrl ? (
               <img src={item.imageUrl} alt="" className="size-full object-cover" />
@@ -42,7 +42,7 @@ export const ItemCard: React.FC<ItemCardProps> = (props) => {
               </div>
             )}
           </div>
-          <div className="flex flex-col gap-1">
+          <div className="flex min-w-0 flex-col gap-1">
             <div className="flex gap-2 items-center">
               <h3 className="text-lg font-semibold">{item.title}</h3>
               {item.price && <span className="text-sm text-muted-foreground">{item.price}</span>}
@@ -68,7 +68,11 @@ export const ItemCard: React.FC<ItemCardProps> = (props) => {
         </div>
         {sideButtons != null && (
           <div
-            className={cn(item.reservation != null && 'pr-20', disableInteractions && 'pointer-events-none opacity-50')}
+            className={cn(
+              'shrink-0',
+              item.reservation != null && 'pr-20',
+              disableInteractions && 'pointer-events-none opacity-50'
+            )}
           >
             {sideButtons}
           </div>
